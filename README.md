@@ -1,0 +1,1 @@
+# vietnamese-bad-word-checker
