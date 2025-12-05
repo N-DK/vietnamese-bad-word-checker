@@ -1,0 +1,81 @@
+/* Có thể thêm styles cho content script nếu cần */
+.translation-highlight {
+  background-color: #fff9c4;
+  border-bottom: 2px dashed #fbc02d;
+  cursor: pointer;
+}
+
+.translation-tooltip {
+  position: absolute;
+  background-color: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 10000;
+  max-width: 300px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.translation-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+.notification {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.warning {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.translation-highlight {
+  background-color: #fff9c4 !important;
+  border-bottom: 2px dashed #f59e0b !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.translation-highlight:hover {
+  background-color: #fef3c7 !important;
+  border-bottom: 2px solid #d97706 !important;
+}
+
+#translation-tooltip {
+  animation: tooltipFadeIn 0.2s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Đảm bảo tooltip không bị ảnh hưởng bởi CSS của trang web */
+#translation-tooltip * {
+  box-sizing: border-box !important;
+  line-height: normal !important;
+  font-family: Arial, sans-serif !important;
+}
